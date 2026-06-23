@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Guía de Ventas — Televisores</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #F7F6F3;
+    --surface: #FFFFFF;
+    --border: rgba(0,0,0,0.08);
+    --text: #1A1A18;
+    --text-sec: #666660;
+    --text-hint: #999992;
+    --blue-bg: #E6F1FB; --blue-text: #0C447C; --blue-accent: #185FA5;
+    --teal-bg: #E1F5EE; --teal-text: #085041; --teal-accent: #0F6E56;
+    --amber-bg: #FAEEDA; --amber-text: #633806; --amber-accent: #BA7517;
+    --coral-bg: #FAECE7; --coral-text: #712B13; --coral-accent: #993C1D;
+    --purple-bg: #EEEDFE; --purple-text: #3C3489; --purple-accent: #534AB7;
+    --green-bg: #EAF3DE; --green-text: #27500A; --green-accent: #3B6D11;
+    --gray-bg: #F1EFE8; --gray-text: #444441; --gray-accent: #5F5E5A;
+    --radius: 12px; --radius-sm: 8px;
+    --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  }
+
+  body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; font-size: 15px; line-height: 1.6; }
+
+  .layout { display: grid; grid-template-columns: 220px 1fr; min-height: 100vh; }
+
+  .sidebar { background: var(--surface); border-right: 1px solid var(--border); position: sticky; top: 0; height: 100vh; display: flex; flex-direction: column; overflow-y: auto; }
+
+  .sidebar-logo { padding: 1.5rem 1.25rem 1rem; border-bottom: 1px solid var(--border); }
+  .sidebar-logo .logo-tag { font-size: 10px; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 4px; }
+  .sidebar-logo h1 { font-size: 17px; font-weight: 600; color: var(--text); line-height: 1.3; }
+
+  .sidebar-brands { padding: 0.75rem 1.25rem; border-bottom: 1px solid var(--border); }
+  .sidebar-brands .brands-label { font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-hint); margin-bottom: 6px; }
+
+  .brand-chip { display: inline-flex; align-items: center; gap: 4px; padding: 3px 8px; border-radius: 20px; font-size: 11px; font-weight: 500; margin: 2px 2px 2px 0; }
+  .brand-chip.main { background: var(--blue-bg); color: var(--blue-text); }
+  .brand-chip.other { background: var(--gray-bg); color: var(--gray-text); }
+
+  .nav-menu { padding: 0.75rem 0; flex: 1; }
+  .nav-item { display: flex; align-items: center; gap: 10px; padding: 9px 1.25rem; font-size: 14px; font-weight: 400; color: var(--text-sec); cursor: pointer; border: none; background: none; width: 100%; text-align: left; border-left: 3px solid transparent; transition: all 0.15s ease; font-family: 'DM Sans', sans-serif; }
+  .nav-item:hover { background: var(--bg); color: var(--text); }
+  .nav-item.active { background: var(--bg); color: var(--text); font-weight: 500; border-left-color: var(--text); }
+  .nav-icon { font-size: 16px; flex-shrink: 0; }
+
+  .main { padding: 2rem 2.5rem; max-width: 860px; }
+  .section { display: none; }
+  .section.active { display: block; animation: fadeIn 0.2s ease; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+  .page-header { margin-bottom: 1.75rem; }
+  .page-header .breadcrumb { font-size: 12px; color: var(--text-hint); margin-bottom: 6px; font-weight: 500; letter-spacing: 0.05em; text-transform: uppercase; }
+  .page-header h2 { font-size: 26px; font-weight: 600; color: var(--text); line-height: 1.2; }
+  .page-header p { font-size: 14px; color: var(--text-sec); margin-top: 6px; }
+
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.25rem 1.5rem; margin-bottom: 1rem; box-shadow: var(--shadow); }
+  .card h3 { font-size: 15px; font-weight: 600; margin-bottom: 6px; color: var(--text); }
+  .card p { font-size: 14px; color: var(--text-sec); line-height: 1.65; }
+  .card.featured { border: 2px solid var(--blue-accent); }
+
+  .card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+  .card-grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; margin-bottom: 1rem; }
+
+  .badge { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 600; margin-bottom: 8px; letter-spacing: 0.02em; }
+  .badge-blue { background: var(--blue-bg); color: var(--blue-text); }
+  .badge-teal { background: var(--teal-bg); color: var(--teal-text); }
+  .badge-amber { background: var(--amber-bg); color: var(--amber-text); }
+  .badge-coral { background: var(--coral-bg); color: var(--coral-text); }
+  .badge-purple { background: var(--purple-bg); color: var(--purple-text); }
+  .badge-green { background: var(--green-bg); color: var(--green-text); }
+  .badge-gray { background: var(--gray-bg); color: var(--gray-text); }
+
+  .tip { background: var(--teal-bg); border-left: 3px solid var(--teal-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--teal-text); line-height: 1.6; }
+  .tip strong { color: #04342C; }
+
+  .warn { background: var(--amber-bg); border-left: 3px solid var(--amber-accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0; padding: 10px 14px; margin-top: 12px; font-size: 13px; color: var(--amber-text); line-height: 1.6; }
+  .warn strong { color: #412402; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  th { padding: 8px 10px; text-align: left; font-weight: 600; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-hint); border-bottom: 1px solid var(--border); }
+  td { padding: 9px 10px; border-bottom: 1px solid var(--border); color: var(--text); vertical-align: top; line-height: 1.5; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: var(--bg); }
+
+  .panel-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .panel-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .panel-header .name { font-weight: 600; font-size: 15px; }
+  .panel-body { padding: 12px 16px; border-top: 1px solid var(--border); }
+  .panel-body p { font-size: 13px; color: var(--text-sec); line-height: 1.6; margin-bottom: 8px; }
+
+  .perf-wrap { margin-bottom: 8px; }
+  .perf-label { font-size: 11px; color: var(--text-hint); margin-bottom: 3px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.05em; }
+  .perf-track { background: var(--border); border-radius: 4px; height: 6px; }
+  .perf-bar { height: 6px; border-radius: 4px; }
+
+  .so-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; margin-bottom: 10px; box-shadow: var(--shadow); }
+  .so-header { padding: 12px 16px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .so-header .name { font-weight: 600; font-size: 15px; }
+  .so-body { padding: 12px 16px; border-top: 1px solid var(--border); font-size: 13px; color: var(--text-sec); line-height: 1.6; }
+  .so-body p { margin-bottom: 6px; }
+
+  .feat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 12px; }
+  .feat-item { background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 14px 12px; text-align: center; }
+  .feat-icon { font-size: 1.6rem; margin-bottom: 6px; }
+  .feat-item h4 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+  .feat-item p { font-size: 12px; color: var(--text-sec); line-height: 1.5; }
+
+  .screen-demo { display: flex; gap: 8px; margin: 12px 0; }
+  .screen-swatch { flex: 1; height: 60px; border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 500; border: 1px solid var(--border); }
+
+  @media (max-width: 700px) {
+    .layout { grid-template-columns: 1fr; }
+    .sidebar { position: fixed; bottom: 0; top: auto; height: auto; width: 100%; border-right: none; border-top: 1px solid var(--border); flex-direction: row; z-index: 100; overflow-x: auto; }
+    .sidebar-logo, .sidebar-brands { display: none; }
+    .nav-menu { display: flex; padding: 0; }
+    .nav-item { flex-direction: column; gap: 2px; padding: 8px 10px; font-size: 10px; border-left: none; border-top: 3px solid transparent; white-space: nowrap; }
+    .nav-item.active { border-top-color: var(--text); border-left-color: transparent; }
+    .main { padding: 1.25rem 1rem 6rem; }
+    .card-grid, .card-grid-3, .feat-grid { grid-template-columns: 1fr; }
+    .screen-demo { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-tag">Manual de ventas</div>
+      <h1>Guía Televisores</h1>
+    </div>
+    <div class="sidebar-brands">
+      <div class="brands-label">Marcas principales</div>
+      <span class="brand-chip main">★ Samsung</span>
+      <span class="brand-chip main">★ Philips</span>
+      <div style="margin-top:4px;">
+        <span class="brand-chip other">TCL</span>
+        <span class="brand-chip other">Quint</span>
+        <span class="brand-chip other">Hisense</span>
+      </div>
+    </div>
+    <nav class="nav-menu">
+      <button class="nav-item active" onclick="show('intro', this)">
+        <span class="nav-icon">📺</span> ¿Qué mirar?
+      </button>
+      <button class="nav-item" onclick="show('pantalla', this)">
+        <span class="nav-icon">🖥️</span> Tipos de pantalla
+      </button>
+      <button class="nav-item" onclick="show('resolucion', this)">
+        <span class="nav-icon">🔍</span> Resolución y tamaño
+      </button>
+      <button class="nav-item" onclick="show('sistema', this)">
+        <span class="nav-icon">⚙️</span> Sistemas operativos
+      </button>
+      <button class="nav-item" onclick="show('funciones', this)">
+        <span class="nav-icon">✨</span> Funciones clave
+      </button>
+      <button class="nav-item" onclick="show('marcas', this)">
+        <span class="nav-icon">🏷️</span> Marcas
+      </button>
+      <button class="nav-item" onclick="show('perfiles', this)">
+        <span class="nav-icon">👤</span> ¿Para quién?
+      </button>
+    </nav>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+
+    <!-- INTRO -->
+    <div id="sec-intro" class="section active">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 1</div>
+        <h2>¿Qué define a un buen televisor?</h2>
+        <p>Antes de hablar de marcas y modelos, entender estos pilares te permite hacer las preguntas correctas y guiar al cliente hacia lo que realmente necesita.</p>
+      </div>
+
+      <div class="card">
+        <h3>Las 5 preguntas que tenés que hacerle al cliente</h3>
+        <table>
+          <tr><th>#</th><th>Pregunta</th><th>Por qué importa</th></tr>
+          <tr><td><strong>1</strong></td><td>¿En qué ambiente va el televisor?</td><td>Una habitación pide un tamaño distinto al living. Un ambiente con mucha luz necesita más brillo.</td></tr>
+          <tr><td><strong>2</strong></td><td>¿A qué distancia lo van a ver?</td><td>Determina el tamaño ideal y si se aprovecha la resolución 4K.</td></tr>
+          <tr><td><strong>3</strong></td><td>¿Para qué lo usan principalmente?</td><td>Series / películas → imagen. Juegos → tiempo de respuesta. Deportes → fluidez.</td></tr>
+          <tr><td><strong>4</strong></td><td>¿Tienen algún servicio de streaming?</td><td>Define si necesitan un Smart TV y qué plataformas debe soportar.</td></tr>
+          <tr><td><strong>5</strong></td><td>¿Cuál es el presupuesto?</td><td>Para ajustar la recomendación sin ofrecer algo fuera de rango.</td></tr>
+        </table>
+      </div>
+
+      <div class="card">
+        <h3>Los pilares de un televisor</h3>
+        <div class="feat-grid">
+          <div class="feat-item">
+            <div class="feat-icon">🖥️</div>
+            <h4>Tipo de panel</h4>
+            <p>Define la calidad de imagen: brillo, negros, contraste y colores.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🔍</div>
+            <h4>Resolución</h4>
+            <p>FHD, 4K o 8K. Cuántos píxeles tiene la imagen.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">📐</div>
+            <h4>Tamaño</h4>
+            <p>Desde 32" hasta 98". Se mide en diagonal de pantalla.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">⚙️</div>
+            <h4>Sistema operativo</h4>
+            <p>Determina qué apps tiene, qué tan fácil es de usar y qué tan rápido responde.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🔊</div>
+            <h4>Audio</h4>
+            <p>Watios, cantidad de parlantes, Dolby Atmos y compatibilidad con soundbar.</p>
+          </div>
+          <div class="feat-item">
+            <div class="feat-icon">🎮</div>
+            <h4>Gaming / Hz</h4>
+            <p>Tasa de refresco (60 Hz / 120 Hz) y tiempo de respuesta para jugadores.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Smart TV vs. TV común — ¿Vale la pena?</h3>
+        <table>
+          <tr><th></th><th>TV común</th><th>Smart TV</th></tr>
+          <tr><td>Internet / WiFi</td><td>No</td><td>Sí, integrado</td></tr>
+          <tr><td>Netflix / YouTube / Prime</td><td>Solo con dispositivo externo</td><td>Sí, apps instaladas</td></tr>
+          <tr><td>Actualizaciones</td><td>No</td><td>Sí, automáticas</td></tr>
+          <tr><td>Control por voz</td><td>No</td><td>Sí (Alexa, Google, Bixby)</td></tr>
+          <tr><td>Precio</td><td>Más bajo</td><td>Accesible desde gama baja</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "Hoy en día prácticamente todos los televisores que vendemos son Smart TV. La diferencia de precio con uno no inteligente es mínima y las ventajas son enormes — Netflix, YouTube y todas las plataformas sin necesitar nada más."</div>
+      </div>
+    </div>
+
+    <!-- PANTALLA -->
+    <div id="sec-pantalla" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 2</div>
+        <h2>Tipos de pantalla</h2>
+        <p>El tipo de panel es el factor más importante en la calidad de imagen. Entender las diferencias te permite justificar el precio y ayudar al cliente a elegir lo que realmente va a notar.</p>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">OLED</span>
+          <span class="badge badge-blue">La mejor imagen posible</span>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cómo funciona:</strong> Cada píxel emite su propia luz y se apaga de forma independiente. Cuando algo es negro en pantalla, ese píxel está literalmente apagado — por eso los negros son perfectos y el contraste es infinito.</p>
+          <div class="screen-demo">
+            <div class="screen-swatch" style="background:#000; color:#fff;">Negro absoluto (píxel apagado)</div>
+            <div class="screen-swatch" style="background:linear-gradient(135deg,#e63946,#f4a261,#2ec4b6); color:#fff;">Colores perfectamente precisos</div>
+          </div>
+          <div class="perf-wrap"><div class="perf-label">Calidad de imagen</div><div class="perf-track"><div class="perf-bar" style="width:98%; background:var(--blue-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Contraste</div><div class="perf-track"><div class="perf-bar" style="width:100%; background:var(--blue-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Consumo energético</div><div class="perf-track"><div class="perf-bar" style="width:55%; background:var(--amber-accent);"></div></div></div>
+          <p><strong>Lo encontrás en:</strong> Samsung (línea S90C / S95C), Philips OLED</p>
+          <div class="tip"><strong>💬 Venta:</strong> "OLED es la tecnología de imagen más avanzada que existe en televisores. Cada píxel se apaga individualmente — los negros son negros de verdad, no gris oscuro. Si le gusta ver películas con mucha oscuridad o series de noche, la diferencia se nota desde el primer segundo."</div>
+          <div class="warn"><strong>⚠️ Para el vendedor:</strong> El OLED puede sufrir "burn-in" (quemado de imagen) si se deja una imagen estática mucho tiempo. No es un defecto grave en uso normal, pero si el cliente lo va a usar como monitor o para videojuegos con HUD fijo, mencionarlo.</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header" style="background: #E8F0FE;">
+          <span class="name" style="color: #1a3a8f;">Neo QLED</span>
+          <span class="badge" style="background:#E8F0FE; color:#1a3a8f;">Exclusivo Samsung — El más brillante</span>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cómo funciona:</strong> Es una pantalla LCD retroiluminada con miles de mini LEDs (mucho más pequeños que los LEDs convencionales). Esto permite un control de zonas de luz extremadamente preciso — zonas muy brillantes junto a zonas muy oscuras en la misma imagen, sin que se "filtren" entre sí.</p>
+          <div class="screen-demo">
+            <div class="screen-swatch" style="background:linear-gradient(135deg, #000, #111); color:#fff; font-size:11px;">Zonas oscuras muy controladas</div>
+            <div class="screen-swatch" style="background:linear-gradient(135deg,#fff9c4, #fffde7); color:#333; font-size:11px;">Brillo máximo en zonas claras</div>
+          </div>
+          <div class="perf-wrap"><div class="perf-label">Calidad de imagen</div><div class="perf-track"><div class="perf-bar" style="width:92%; background:#185FA5;"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Brillo máximo</div><div class="perf-track"><div class="perf-bar" style="width:100%; background:#185FA5;"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Contraste</div><div class="perf-track"><div class="perf-bar" style="width:88%; background:#185FA5;"></div></div></div>
+          <p><strong>Lo encontrás en:</strong> Samsung (línea QN85 / QN90 / QN95 / QN900)</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Neo QLED es la tecnología premium de Samsung para living. Tiene miles de mini LEDs que controlan la luz con una precisión increíble — y el brillo es el más alto del mercado. Si el living tiene mucha luz natural o ventanas grandes, Neo QLED le gana a todo."</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">QLED</span>
+          <span class="badge badge-teal">Samsung y TCL — Excelente relación precio/calidad</span>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cómo funciona:</strong> Es una pantalla LCD con retroiluminación LED y una capa de puntos cuánticos (quantum dots) que mejoran significativamente la reproducción de color y el brillo respecto a un LCD convencional. Los colores son más vivos y precisos, especialmente en contenido HDR.</p>
+          <div class="screen-demo">
+            <div class="screen-swatch" style="background:#1c1c2e; color:#888; font-size:11px;">Negros oscuros (no perfectos)</div>
+            <div class="screen-swatch" style="background:linear-gradient(135deg,#00b4d8,#90e0ef,#caf0f8); color:#024; font-size:11px;">Colores muy vivos y brillantes</div>
+          </div>
+          <div class="perf-wrap"><div class="perf-label">Calidad de imagen</div><div class="perf-track"><div class="perf-bar" style="width:80%; background:var(--teal-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Brillo máximo</div><div class="perf-track"><div class="perf-bar" style="width:85%; background:var(--teal-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Contraste</div><div class="perf-track"><div class="perf-bar" style="width:70%; background:var(--teal-accent);"></div></div></div>
+          <p><strong>Lo encontrás en:</strong> Samsung (línea Q60 / Q70 / Q80), TCL QLED, Hisense QLED</p>
+          <div class="tip"><strong>💬 Venta:</strong> "QLED da colores mucho más vivos que un LCD normal, sobre todo en contenido con HDR. Para quien quiere una imagen excelente sin llegar al precio del OLED o Neo QLED, es la opción ideal. Samsung y TCL tienen muy buenas opciones QLED a precio accesible."</div>
+        </div>
+      </div>
+
+      <div class="panel-card">
+        <div class="panel-header" style="background: var(--gray-bg);">
+          <span class="name" style="color: var(--gray-text);">LED / LCD</span>
+          <span class="badge badge-gray">Gama de entrada — Todas las marcas</span>
+        </div>
+        <div class="panel-body">
+          <p><strong>Cómo funciona:</strong> Pantalla de cristal líquido con retroiluminación LED trasera o lateral. Es la tecnología más básica y extendida. Imagen correcta para el uso diario pero sin la profundidad de color ni el contraste del QLED o OLED.</p>
+          <div class="perf-wrap"><div class="perf-label">Calidad de imagen</div><div class="perf-track"><div class="perf-bar" style="width:52%; background:var(--gray-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Brillo máximo</div><div class="perf-track"><div class="perf-bar" style="width:58%; background:var(--gray-accent);"></div></div></div>
+          <div class="perf-wrap"><div class="perf-label">Contraste</div><div class="perf-track"><div class="perf-bar" style="width:45%; background:var(--gray-accent);"></div></div></div>
+          <p><strong>Lo encontrás en:</strong> Samsung, Philips, TCL, Quint, Hisense — todos en gama entrada</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Para ver televisión abierta, el noticiero o las noticias del día a día, cumple perfectamente. Es la opción más accesible y todas las marcas tienen modelos muy buenos en este segmento."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen comparativo de paneles</h3>
+        <table>
+          <tr><th>Panel</th><th>Negros</th><th>Colores</th><th>Brillo</th><th>Precio</th><th>Ideal para</th></tr>
+          <tr><td><strong>OLED</strong></td><td>Perfecto</td><td>Máximo</td><td>Medio-alto</td><td>Premium</td><td>Cine en casa, series, oscuridad</td></tr>
+          <tr><td><strong>Neo QLED</strong></td><td>Muy bueno</td><td>Muy alto</td><td>Máximo</td><td>Alto</td><td>Living con luz, deportes, HDR</td></tr>
+          <tr><td><strong>QLED</strong></td><td>Bueno</td><td>Alto</td><td>Alto</td><td>Medio</td><td>Uso general, relación precio/calidad</td></tr>
+          <tr><td><strong>LED / LCD</strong></td><td>Gris oscuro</td><td>Normal</td><td>Normal</td><td>Económico</td><td>TV diaria, habitaciones, presupuesto</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- RESOLUCIÓN -->
+    <div id="sec-resolucion" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 3</div>
+        <h2>Resolución y tamaño</h2>
+        <p>Dos factores que el cliente menciona siempre. Saber relacionarlos te permite hacer la recomendación correcta según el ambiente donde va el televisor.</p>
+      </div>
+
+      <div class="card">
+        <h3>¿Qué es la resolución?</h3>
+        <p>Es la cantidad de píxeles que tiene la pantalla. A más píxeles, más detalle y nitidez. Pero ojo — la diferencia entre resoluciones solo se aprecia a partir de cierto tamaño de pantalla y distancia de visualización.</p>
+        <table style="margin-top:12px;">
+          <tr><th>Resolución</th><th>Píxeles</th><th>Desde qué tamaño se aprovecha</th></tr>
+          <tr><td><strong>Full HD (1080p)</strong></td><td>1.920 × 1.080</td><td>32" a 50" — Habitaciones y cocinas</td></tr>
+          <tr><td><strong>4K / Ultra HD</strong></td><td>3.840 × 2.160</td><td>50" en adelante — Living principal</td></tr>
+          <tr><td><strong>8K</strong></td><td>7.680 × 4.320</td><td>75" en adelante — Muy poco contenido 8K disponible hoy</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "En una pantalla de 32 pulgadas para una habitación, Full HD es más que suficiente. La diferencia con 4K a esa distancia y tamaño no se nota. Donde el 4K brilla de verdad es en 55 pulgadas para arriba en el living."</div>
+        <div class="warn"><strong>⚠️ Sobre el 8K:</strong> Hoy casi no existe contenido nativo en 8K para consumo hogareño. El televisor escala el contenido 4K a 8K, lo cual se ve bien, pero no es lo mismo que tener contenido real en 8K. Mencionarlo si el cliente pregunta.</div>
+      </div>
+
+      <div class="card">
+        <h3>Guía rápida de tamaño según el ambiente</h3>
+        <table>
+          <tr><th>Ambiente</th><th>Tamaño recomendado</th><th>Distancia de visualización</th></tr>
+          <tr><td>Habitación / cuarto</td><td>32" – 43"</td><td>1.5 a 2.5 metros</td></tr>
+          <tr><td>Living mediano</td><td>50" – 58"</td><td>2.5 a 3.5 metros</td></tr>
+          <tr><td>Living grande</td><td>65" – 75"</td><td>3.5 a 4.5 metros</td></tr>
+          <tr><td>Living muy grande / sala</td><td>85" – 98"</td><td>4.5 metros o más</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Regla práctica para el cliente:</strong> "Una guía rápida es multiplicar la diagonal por 1.5 para la distancia mínima. Un televisor de 55 pulgadas necesita al menos 2 metros de distancia para verse cómodo."</div>
+      </div>
+
+      <div class="card">
+        <h3>HDR — ¿Qué es y por qué importa?</h3>
+        <p>HDR (High Dynamic Range) es una tecnología que mejora el rango de brillo y colores de la imagen — hace que las partes brillantes sean más brillantes y las oscuras más oscuras al mismo tiempo, sin perder detalle en ninguna.</p>
+        <table style="margin-top:10px;">
+          <tr><th>Tipo de HDR</th><th>Lo usan</th><th>Qué hace</th></tr>
+          <tr><td><strong>HDR10</strong></td><td>Todos los Smart TV</td><td>Mejora básica de brillo y color. Compatible con Netflix, Prime, Disney+</td></tr>
+          <tr><td><strong>HDR10+</strong></td><td>Samsung, Philips, Hisense</td><td>HDR dinámico — ajusta escena por escena. Imagen más precisa</td></tr>
+          <tr><td><strong>Dolby Vision</strong></td><td>Philips, TCL, Hisense</td><td>El HDR más avanzado. Máxima precisión de color por fotograma</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "El HDR hace que la imagen tenga vida. Una explosión se ve brillante de verdad, y una escena nocturna oscura sin perder los detalles. Es la diferencia entre ver una foto y ver la realidad."</div>
+      </div>
+    </div>
+
+    <!-- SISTEMA OPERATIVO -->
+    <div id="sec-sistema" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 4</div>
+        <h2>Sistemas operativos</h2>
+        <p>El sistema operativo define qué tan fácil es usar el televisor, qué apps tiene disponibles y qué tan rápido responde. Es uno de los puntos que más diferencia una marca de otra.</p>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">Tizen OS — Samsung</span>
+          <span class="badge badge-blue">Exclusivo Samsung — El más completo</span>
+        </div>
+        <div class="so-body">
+          <p><strong>¿Qué es?</strong> Sistema operativo propio de Samsung, desarrollado exclusivamente para sus televisores. Es uno de los sistemas más rápidos, estables y completos del mercado.</p>
+          <p><strong>Apps disponibles:</strong> Netflix, YouTube, Prime Video, Disney+, Spotify, Apple TV+, Twitch y muchas más. Tiene tienda de apps propia (Samsung Apps).</p>
+          <p><strong>Asistente de voz:</strong> Bixby (Samsung) + compatible con Alexa y Google Assistant.</p>
+          <p><strong>Funciones destacadas:</strong> SmartThings (controla todos los dispositivos Samsung desde el televisor), modo Gaming Hub, modo Ambient (muestra arte o fotos cuando no se usa), pantalla como PC (DeX).</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Tizen es el sistema más pulido que existe en televisores. Responde al instante, tiene todas las apps y si el cliente tiene otros dispositivos Samsung — celular, heladera, lavarropas — los puede controlar todos desde el televisor. Es un ecosistema completo."</div>
+          <div class="warn"><strong>💬 Diferencial clave vs. Google TV:</strong> Tizen no depende de Google — tiene sus propias apps y tienda. Eso lo hace más estable y menos invasivo en publicidad.</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">Google TV</span>
+          <span class="badge badge-teal">Philips, TCL, Hisense — El más conocido</span>
+        </div>
+        <div class="so-body">
+          <p><strong>¿Qué es?</strong> La versión evolucionada de Android TV, lanzada por Google en 2020. Integra todo el ecosistema de Google con una interfaz renovada que organiza el contenido por recomendaciones personalizadas.</p>
+          <p><strong>Apps disponibles:</strong> Todo Google Play Store — Netflix, YouTube, Prime Video, Disney+, Max, Spotify, juegos y miles de apps más. Es la tienda de apps más grande del mercado.</p>
+          <p><strong>Asistente de voz:</strong> Google Assistant integrado. "Ok Google, poné la temporada 2 de Stranger Things en Netflix."</p>
+          <p><strong>Funciones destacadas:</strong> Chromecast integrado (enviar contenido desde el celular), perfil personalizado por usuario, integración con Google Home para controlar dispositivos del hogar.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Si el cliente ya usa Google en el celular, Google TV le va a resultar muy familiar. Las recomendaciones de contenido son inteligentes — te muestra lo que querés ver antes de que lo busques. Y con el micrófono del control podés buscar cualquier cosa por voz."</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--purple-bg);">
+          <span class="name" style="color: var(--purple-text);">Android TV</span>
+          <span class="badge badge-purple">Versión anterior a Google TV</span>
+        </div>
+        <div class="so-body">
+          <p><strong>¿Qué es?</strong> El predecesor de Google TV. Mismo ecosistema de Google (Google Play, Chromecast, Google Assistant) pero con una interfaz más clásica y menos personalizada. Todavía se encuentra en algunos modelos de Philips, TCL y Hisense de gamas anteriores.</p>
+          <p><strong>Apps disponibles:</strong> Google Play Store completo — mismas apps que Google TV.</p>
+          <p><strong>Asistente de voz:</strong> Google Assistant.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Android TV funciona igual que Google TV en cuanto a apps y compatibilidad. La diferencia está en la interfaz — Google TV tiene una pantalla de inicio más visual y organizada. Si el modelo tiene Android TV, las apps son las mismas y funciona perfecto."</div>
+          <div class="warn"><strong>⚠️ Para el vendedor:</strong> Algunos modelos nuevos de Philips y TCL ya vienen con Google TV. Verificar antes de vender si el cliente le da importancia a la interfaz más moderna.</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--coral-bg);">
+          <span class="name" style="color: var(--coral-text);">SAPHI — Philips</span>
+          <span class="badge badge-coral">Exclusivo Philips — Simple y estable</span>
+        </div>
+        <div class="so-body">
+          <p><strong>¿Qué es?</strong> Sistema operativo propio de Philips, desarrollado por TP Vision. No usa Android — es un sistema cerrado y optimizado exclusivamente para los televisores Philips. Muy estable y fácil de usar, aunque con menos apps que Google TV o Tizen.</p>
+          <p><strong>Apps disponibles:</strong> Netflix, YouTube, Prime Video, Disney+, Rakuten TV y las principales plataformas. Tienda de apps limitada respecto a Google Play.</p>
+          <p><strong>Asistente de voz:</strong> Compatible con Google Assistant y Alexa a través de dispositivos externos.</p>
+          <p><strong>Funciones destacadas:</strong> Ambilight (tecnología exclusiva de Philips que proyecta luz de colores detrás del televisor sincronizada con la imagen), interfaz muy simple y limpia.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "SAPHI es el sistema de Philips — simple, estable y que nunca se cuelga. No tiene miles de apps, pero tiene todo lo que la gente usa. Y lo más importante: viene con Ambilight, que proyecta los colores de la imagen en la pared. Hay que verlo para entenderlo — es increíble."</div>
+          <div class="warn"><strong>⚠️ Para el vendedor:</strong> Si el cliente quiere instalar apps menos conocidas (por ejemplo apps de canales locales o servicios específicos), SAPHI puede quedarse corto. En ese caso, recomendar un modelo Philips con Google TV.</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--green-bg);">
+          <span class="name" style="color: var(--green-text);">VIDAA — Hisense</span>
+          <span class="badge badge-green">Exclusivo Hisense — Rápido y accesible</span>
+        </div>
+        <div class="so-body">
+          <p><strong>¿Qué es?</strong> Sistema operativo propio de Hisense. Muy intuitivo, con interfaz limpia y fácil de navegar. Responde rápido incluso en modelos de gama baja. Ideal para usuarios que quieren un televisor fácil de usar sin complicaciones.</p>
+          <p><strong>Apps disponibles:</strong> Netflix, YouTube, Prime Video, Disney+, Spotify y las principales plataformas. Tienda propia con buena cobertura de las apps más usadas.</p>
+          <p><strong>Asistente de voz:</strong> Compatible con Alexa integrado en algunos modelos.</p>
+          <p><strong>Funciones destacadas:</strong> Interfaz muy simple de navegar, rápida carga de apps, bajo consumo de memoria.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "VIDAA es el sistema de Hisense — muy fácil de usar, rápido y con todo lo que uno necesita. Para alguien que quiere un televisor que encienda, tenga Netflix y YouTube y funcione sin complicaciones, es perfecto."</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Comparativa rápida de sistemas operativos</h3>
+        <table>
+          <tr><th>Sistema</th><th>Marca</th><th>Apps</th><th>Asistente de voz</th><th>Para quién</th></tr>
+          <tr><td><strong>Tizen</strong></td><td>Samsung</td><td>Tienda propia — muy completa</td><td>Bixby + Alexa + Google</td><td>Usuario Samsung / ecosistema integrado</td></tr>
+          <tr><td><strong>Google TV</strong></td><td>Philips, TCL, Hisense</td><td>Google Play — la más grande</td><td>Google Assistant</td><td>Usuario Google / máximas apps</td></tr>
+          <tr><td><strong>Android TV</strong></td><td>Philips, TCL, Hisense</td><td>Google Play — igual que Google TV</td><td>Google Assistant</td><td>Similar a Google TV, interfaz clásica</td></tr>
+          <tr><td><strong>SAPHI</strong></td><td>Philips</td><td>Limitada pero completa en lo esencial</td><td>Ext. (Alexa/Google)</td><td>Simplicidad + Ambilight</td></tr>
+          <tr><td><strong>VIDAA</strong></td><td>Hisense</td><td>Completa en plataformas principales</td><td>Alexa (algunos modelos)</td><td>Fácil uso + precio accesible</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- FUNCIONES -->
+    <div id="sec-funciones" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 5</div>
+        <h2>Funciones clave para la venta</h2>
+        <p>Estas son las funciones que más preguntan los clientes y las que más ayudan a cerrar una venta.</p>
+      </div>
+
+      <div class="card featured">
+        <div class="badge badge-coral">Ambilight — Solo Philips</div>
+        <h3>💡 La función que vende sola</h3>
+        <p>Tecnología exclusiva de Philips. Proyecta luz de colores detrás del televisor sincronizada en tiempo real con la imagen que se está viendo. Si hay una explosión roja en pantalla, la pared se ilumina de rojo. Si hay un océano azul, la pared se vuelve azul.</p>
+        <div class="tip"><strong>💬 Venta:</strong> "Ambilight no tiene comparación con nada del mercado. Hay que verlo encendido para entenderlo — hace que la imagen se extienda a la habitación. Para películas y series es una experiencia completamente distinta. Y además reduce la fatiga visual porque el contraste entre la pantalla y la pared oscura desaparece."</div>
+        <div class="warn"><strong>💬 Consejo:</strong> Si tenés un televisor Philips con Ambilight encendido en el local, mostráselo al cliente antes de hablar de precio. Es el mejor argumento de venta.</div>
+      </div>
+
+      <div class="card">
+        <h3>Tasa de refresco — ¿Qué son los Hz?</h3>
+        <p>La cantidad de veces por segundo que la imagen se actualiza en pantalla. Afecta la fluidez del movimiento.</p>
+        <table style="margin-top:10px;">
+          <tr><th>Hz</th><th>Qué se nota</th><th>Para quién</th></tr>
+          <tr><td><strong>60 Hz</strong></td><td>Movimiento estándar. Correcto para series y TV abierta.</td><td>Usuario general</td></tr>
+          <tr><td><strong>120 Hz</strong></td><td>Movimiento muy fluido. Deportes, acción y videojuegos sin blur.</td><td>Deportes, gamers, películas de acción</td></tr>
+          <tr><td><strong>144 Hz +</strong></td><td>Ultra fluido. Exclusivo para gaming competitivo.</td><td>Gamers avanzados</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta:</strong> "Si le gusta el fútbol o los juegos de acción, 120 Hz hace que todo se vea más fluido y natural. El movimiento rápido — un jugador corriendo, un auto chocando — se ve sin ese efecto borroso que tienen los televisores de 60 Hz."</div>
+      </div>
+
+      <div class="card">
+        <h3>Gaming — Funciones para jugadores</h3>
+        <table>
+          <tr><th>Función</th><th>Qué hace</th><th>Por qué importa al gamer</th></tr>
+          <tr><td><strong>HDMI 2.1</strong></td><td>Permite 4K a 120 fps y VRR</td><td>Necesario para PS5 y Xbox Series X a máxima calidad</td></tr>
+          <tr><td><strong>VRR / FreeSync / G-Sync</strong></td><td>Sincroniza el TV con la consola o PC</td><td>Elimina el "tearing" (imagen cortada) en juegos</td></tr>
+          <tr><td><strong>Modo juego (Game Mode)</strong></td><td>Reduce el input lag al mínimo</td><td>Los controles responden más rápido — crucial en competitivo</td></tr>
+          <tr><td><strong>Input Lag bajo</strong></td><td>Menos de 10ms en modo juego</td><td>La diferencia entre ganar y perder en shooters online</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Para el gamer:</strong> "Samsung Neo QLED tiene Gaming Hub integrado — conectás la consola y ya detecta que es un juego, activa el modo automáticamente y optimiza todo. Sin configurar nada."</div>
+      </div>
+
+      <div class="card">
+        <h3>Conectividad — Puertos y conexiones</h3>
+        <table>
+          <tr><th>Puerto / Función</th><th>Para qué sirve</th></tr>
+          <tr><td><strong>HDMI (x2, x3, x4)</strong></td><td>Conectar consolas, decodificadores, soundbar, Blu-ray</td></tr>
+          <tr><td><strong>USB</strong></td><td>Reproducir videos y fotos desde pendrive</td></tr>
+          <tr><td><strong>WiFi integrado</strong></td><td>Conectarse a internet sin cable — imprescindible en Smart TV</td></tr>
+          <tr><td><strong>Bluetooth</strong></td><td>Conectar auriculares, teclados o soundbar de forma inalámbrica</td></tr>
+          <tr><td><strong>ARC / eARC</strong></td><td>Enviar el audio del televisor a una barra de sonido por HDMI</td></tr>
+        </table>
+        <div class="tip"><strong>💬 Venta cruzada:</strong> "Si el cliente tiene una consola y una barra de sonido, conviene que el televisor tenga al menos 3 puertos HDMI — uno para la consola, uno para el decodificador y uno para la soundbar. Verificá siempre antes de cerrar la venta."</div>
+      </div>
+
+      <div class="feat-grid">
+        <div class="feat-item">
+          <div class="feat-icon">🎙️</div>
+          <h4>Control por voz</h4>
+          <p>Buscar contenido o cambiar el volumen hablando al control remoto.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">📱</div>
+          <h4>Espejo de pantalla</h4>
+          <p>Ver el celular en la pantalla grande. Fotos, videos y presentaciones.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🌙</div>
+          <h4>Modo noche / oscuro</h4>
+          <p>Reduce el brillo automáticamente según la luz del ambiente.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">♿</div>
+          <h4>Accesibilidad</h4>
+          <p>Subtítulos automáticos, texto grande, descripción de audio para personas con discapacidad visual.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🏠</div>
+          <h4>Control del hogar</h4>
+          <p>Samsung SmartThings y Google Home permiten controlar luces, aires y más desde el televisor.</p>
+        </div>
+        <div class="feat-item">
+          <div class="feat-icon">🔊</div>
+          <h4>Dolby Atmos</h4>
+          <p>Sonido envolvente tridimensional. Se potencia mucho con una soundbar compatible.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- MARCAS -->
+    <div id="sec-marcas" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 6</div>
+        <h2>Marcas que vendemos</h2>
+        <p>Conocer el diferencial de cada marca te permite dirigir la venta con seguridad según el presupuesto y las prioridades del cliente.</p>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--blue-bg);">
+          <span class="name" style="color: var(--blue-text);">★ Samsung</span>
+          <span class="badge badge-blue">Marca principal — Líder del mercado</span>
+        </div>
+        <div class="so-body">
+          <p><strong>Sistema operativo:</strong> Tizen OS (propio)</p>
+          <p><strong>Tecnologías de panel:</strong> Neo QLED, QLED, LED — desde gama entrada hasta ultra premium</p>
+          <p><strong>Diferencial:</strong> La marca más completa del mercado. Desde televisores de entrada hasta los paneles más avanzados (Neo QLED, MicroLED). Integración total con el ecosistema Samsung (SmartThings, DeX, Galaxy). Gaming Hub para jugadores. Diseño premium.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Samsung tiene televisor para cada necesidad y cada presupuesto — desde la habitación de los chicos hasta el living principal. Y si el cliente ya tiene celular Samsung, todo se conecta solo. Es la marca más completa del mercado."</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--coral-bg);">
+          <span class="name" style="color: var(--coral-text);">★ Philips</span>
+          <span class="badge badge-coral">Marca principal — Ambilight exclusivo</span>
+        </div>
+        <div class="so-body">
+          <p><strong>Sistema operativo:</strong> Google TV (modelos nuevos) / SAPHI (modelos anteriores)</p>
+          <p><strong>Tecnologías de panel:</strong> OLED, LCD/LED — buena gama en todos los segmentos</p>
+          <p><strong>Diferencial:</strong> La única marca con Ambilight — tecnología de iluminación trasera que proyecta los colores de la imagen en la pared. Excelente calidad de imagen en OLED. Muy buena relación precio/calidad en gama media con Google TV.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Philips es la única marca que tiene Ambilight en el mundo — nadie más lo tiene. Cuando un cliente lo ve encendido, generalmente no lo puede dejar ir. En imagen, sus modelos OLED están entre los mejores del mercado."</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--teal-bg);">
+          <span class="name" style="color: var(--teal-text);">TCL</span>
+          <span class="badge badge-teal">Excelente precio/calidad</span>
+        </div>
+        <div class="so-body">
+          <p><strong>Sistema operativo:</strong> Google TV</p>
+          <p><strong>Tecnologías de panel:</strong> QLED, Mini LED, LED</p>
+          <p><strong>Diferencial:</strong> Muy buena tecnología (QLED y Mini LED) a precios muy competitivos. Fabrica los paneles propios, lo que le da ventaja en precio. Google TV completo en casi todos los modelos.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "TCL da muy buena tecnología a precio accesible. Sus modelos QLED y Mini LED compiten en imagen con marcas más caras. Si el cliente quiere un televisor grande y con buena imagen sin gastar de más, TCL es una sorpresa muy agradable."</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--amber-bg);">
+          <span class="name" style="color: var(--amber-text);">Quint</span>
+          <span class="badge badge-amber">Gama accesible — Ideal para habitaciones</span>
+        </div>
+        <div class="so-body">
+          <p><strong>Sistema operativo:</strong> Android TV / Google TV</p>
+          <p><strong>Tecnologías de panel:</strong> LED</p>
+          <p><strong>Diferencial:</strong> Precio muy accesible, muy buenas opciones en tamaños medios (32" a 50"). Buena elección para habitaciones, cocinas o cuando el presupuesto es el factor principal.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Para quien necesita un televisor para la habitación o cocina, Quint da muy buena imagen a un precio muy conveniente. Tiene Android TV — todas las apps que uno usa en el día a día."</div>
+        </div>
+      </div>
+
+      <div class="so-card">
+        <div class="so-header" style="background: var(--green-bg);">
+          <span class="name" style="color: var(--green-text);">Hisense</span>
+          <span class="badge badge-green">Buena tecnología a precio competitivo</span>
+        </div>
+        <div class="so-body">
+          <p><strong>Sistema operativo:</strong> VIDAA (propio) / Google TV en algunos modelos</p>
+          <p><strong>Tecnologías de panel:</strong> ULED, QLED, LED</p>
+          <p><strong>Diferencial:</strong> Tecnología ULED propia (similar a QLED), muy buen brillo y color. Buena relación precio/tamaño — modelos grandes a precio accesible. VIDAA es un sistema muy fácil de usar.</p>
+          <div class="tip"><strong>💬 Venta:</strong> "Hisense es una de las marcas que más creció en los últimos años. Tiene su propia tecnología de imagen (ULED), es muy fácil de usar con su sistema VIDAA y los precios son competitivos. Para quien quiere una pantalla grande sin pagar premium, es muy buena opción."</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PERFILES -->
+    <div id="sec-perfiles" class="section">
+      <div class="page-header">
+        <div class="breadcrumb">Módulo 7</div>
+        <h2>¿Para quién es cada televisor?</h2>
+        <p>Con dos o tres preguntas al cliente podés determinar exactamente qué necesita. Acá están los perfiles más comunes y la recomendación directa.</p>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-blue">🎬 Para cine en casa</div>
+        <h3>Le encantan las películas, series y ve contenido de noche</h3>
+        <p>Necesita los mejores negros, el mayor contraste y una imagen cinematográfica.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung (OLED / Neo QLED) o Philips (OLED con Ambilight). "OLED tiene los negros más profundos del mercado — en una escena oscura, la imagen parece flotar en el aire. Con Ambilight de Philips, la experiencia es todavía más inmersiva."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-teal">⚽ Para deportes</div>
+        <h3>Ve fútbol, Fórmula 1 o cualquier deporte en vivo</h3>
+        <p>Necesita movimiento fluido, sin blur, imagen viva y brillo para ver de día.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung (Neo QLED / QLED) o TCL (QLED). "Para deportes lo que importa es que el movimiento sea fluido. Con 120 Hz y QLED, la pelota no se ve borrosa cuando va rápido. Y el brillo alto permite verlo perfectamente aunque haya luz natural en el living."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-purple">🎮 Para videojuegos</div>
+        <h3>Tiene PS5, Xbox Series X o PC gamer</h3>
+        <p>Necesita 120 Hz, HDMI 2.1, baja latencia y modo juego.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung (Neo QLED con Gaming Hub) o TCL (QLED con HDMI 2.1). "Para sacar el máximo de la PS5 o Xbox necesitás HDMI 2.1 y 120 Hz. Samsung tiene Gaming Hub — detecta la consola y optimiza todo automáticamente."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-amber">📺 Para uso general / familiar</div>
+        <h3>Noticias, series, YouTube, streaming del día a día</h3>
+        <p>Necesita un Smart TV completo, buena imagen y fácil de usar para toda la familia.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Samsung (QLED gama media), Philips (Google TV), TCL o Hisense. "Para el uso cotidiano, lo más importante es que el sistema sea fácil de usar y tenga todas las apps. Estas opciones cubren todo eso con muy buena imagen a precio razonable."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-coral">🛋️ Para living principal con Ambilight</div>
+        <h3>El cliente quiere algo diferente y premium</h3>
+        <p>Busca una experiencia visual única, algo que nadie más tenga.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Philips con Ambilight. "Ambilight es exclusivo de Philips — nadie más lo tiene. Proyecta los colores de la imagen en la pared y transforma cualquier habitación. Si querés mostrarle algo al cliente que lo sorprenda, encendé uno con Ambilight en el local."</div>
+      </div>
+
+      <div class="card">
+        <div class="badge badge-gray">🛏️ Para habitación o presupuesto ajustado</div>
+        <h3>El cliente necesita algo funcional a buen precio</h3>
+        <p>Tamaño moderado, Smart TV, precio accesible.</p>
+        <div class="tip"><strong>💬 Recomendación:</strong> Quint, Hisense o Samsung gama entrada. "Para una habitación o cuando el presupuesto es lo principal, estas marcas dan todo lo necesario — Smart TV con las apps del día a día, buena imagen y precio conveniente."</div>
+      </div>
+
+      <div class="card">
+        <h3>Resumen de cierre de venta</h3>
+        <table>
+          <tr><th>Perfil</th><th>Marca recomendada</th><th>Panel ideal</th><th>Argumento clave</th></tr>
+          <tr><td>Cine en casa</td><td>Samsung / Philips</td><td>OLED</td><td>Negros perfectos + contraste infinito</td></tr>
+          <tr><td>Deportes</td><td>Samsung / TCL</td><td>Neo QLED / QLED</td><td>120 Hz + brillo alto + movimiento fluido</td></tr>
+          <tr><td>Gaming</td><td>Samsung / TCL</td><td>QLED + HDMI 2.1</td><td>Gaming Hub + 120 Hz + baja latencia</td></tr>
+          <tr><td>Uso general</td><td>Samsung / Philips / TCL</td><td>QLED / LED</td><td>Smart TV completo + fácil de usar</td></tr>
+          <tr><td>Experiencia única</td><td>Philips</td><td>OLED / LED</td><td>Ambilight — exclusivo en el mundo</td></tr>
+          <tr><td>Presupuesto / habitación</td><td>Quint / Hisense</td><td>LED</td><td>Precio accesible + Smart TV completo</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </main>
+</div>
+
+<script>
+  function show(id, btn) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-item').forEach(b => b.classList.remove('active'));
+    document.getElementById('sec-' + id).classList.add('active');
+    btn.classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
